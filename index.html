@@ -29,6 +29,70 @@
 .object{width:62%;--pose:rotateX(33deg) rotateY(-20deg) rotateZ(-10deg);--hover:rotateX(16deg) rotateY(13deg)}
 .object b{inset:4% 7%;border-radius:50%;background:radial-gradient(ellipse,#e2dfb8 47%,#fffef4 48% 69%,#bbca8d 71%);box-shadow:8px 13px 0 #768050,12px 18px 14px #40592955}.object i{width:26%;height:29%;border-radius:50%;background:radial-gradient(circle at 32% 23%,#fca07c,#b33b25 80%);transform:translateZ(38px);top:36%;left:25%;box-shadow:0 8px 0 #8b3928}.object i:nth-of-type(2){top:27%;left:50%;width:24%;height:21%;background:radial-gradient(circle at 20% 20%,#ffd194,#ed8e2c);box-shadow:0 6px 0 #ad571c}.object i:nth-of-type(n+3){background:linear-gradient(120deg,#b8d366,#42743b);border-radius:85% 6%;height:24%;width:30%;box-shadow:0 4px 0 #415b2c}.object i:nth-of-type(3){top:53%;left:48%;transform:translateZ(29px) rotateZ(19deg)}.object i:nth-of-type(4){top:24%;left:29%;transform:translateZ(22px) rotateZ(84deg)}.object i:nth-of-type(5){top:45%;left:35%;transform:translateZ(58px) rotateZ(5deg)}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -39,8 +103,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://propiedadesalimentossaludables.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:52%;--cover-mobile-focus:68%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Gastronomía y cultura</div>
         <h1 id="portada">La comida tiene una historia</h1>
@@ -51,7 +120,8 @@
         <div class="floor"></div><div class="object"><b></b><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -76,7 +146,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Cómo recorrer un mercado</h2>
       <p>Elige un barrio, anota la fecha de tu visita y pregunta cómo se prepara el plato que te llamó la atención. Esos detalles hacen que una nota de comida sirva a quien quiera repetir el recorrido.</p>
     </section>
